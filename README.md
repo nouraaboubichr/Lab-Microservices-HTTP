@@ -76,24 +76,12 @@ Actuator est actif :
 - http://localhost:8081/actuator/prometheus
 Les mêmes URLs existent sur 8082. Noter la source de la mesure ; ne pas confondre mémoire JVM et mémoire du processus.
 
-## Partie F — Résilience
-Le plan JMeter resilience.jmx cible 6000 requêtes/minute (100 req/s, objectif non garanti si les services saturent) sur 120 s :
-    jmeter -n -t jmeter/resilience.jmx -Jmethod=rest -Jthreads=100 -Jduration=120 -l panne-voiture-rest.jtl
-1. Après stabilisation, arrêter Service Voiture 15 s puis le relancer.
-2. Relancer un nouveau test avec un nom JTL unique ; arrêter le serveur discovery 15 s puis le relancer.
-3. Relancer un troisième test ; arrêter Service Client 15 s puis le relancer.
-4. Répéter pour chaque client HTTP et chaque discovery.
-Noter heures exactes d'arrêt, redémarrage et première série de succès stables ; calculer le temps de reprise, taux d'erreur et observation cache. Le code ne comporte ni fallback ni circuit breaker : les erreurs HTTP amont sont traduites en 503 lorsque le client peut répondre. Des timeouts et un cache discovery peuvent retarder les échecs et la reprise. Ne pas supposer un comportement avant mesure.
-Pour Consul Docker : docker compose stop puis docker compose start. Pour Eureka : Ctrl+C et mvn spring-boot:run.
-En cas de panne du client lui-même, absence de réponse ou connexion refusée est attendue.
-
-## Parties G/H — Résultats et analyse
-Les quatre CSV dans resultats-modeles sont vierges pour les résultats mesurés. Ouvrir dans Excel (séparateur point-virgule).
-- Comparer moyenne et P95 à charge identique ; calculer le débit maximal observé sans masquer le taux d'échec.
-- RestTemplate : impératif ; Feign : interface déclarative ; WebClient : réactif mais bloquant dans ce lab.
-- Comparer Eureka et Consul avec le même nombre de threads, même délai et même environnement.
-- Discuter échec, cache, délais et reprise à partir des JTL.
-- Les mesures ne sont pas fournies : exécuter les tests sur la machine du TP.
 
 ## Captures à réaliser
 Dashboard Eureka avec les deux services UP ; Postman des 3 clients ; Consul avec checks passing ; JMeter Aggregate Report et graphes HTML ; Task Manager pendant charge ; test de panne et reprise.
+<img width="613" height="152" alt="image" src="https://github.com/user-attachments/assets/936350ef-3c83-40a3-9acc-85a9e44512c2" />
+<img width="479" height="102" alt="image" src="https://github.com/user-attachments/assets/e4d6d25c-2b08-4f48-bd6b-23a615a92d4b" />
+<img width="602" height="453" alt="image" src="https://github.com/user-attachments/assets/f717ac6a-61e9-48bf-9356-5044b001f550" />
+
+
+
