@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Lab HTTP synchrone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Voiture directe",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/cars/byClient/1"
+      }
+    },
+    {
+      "name": "rest",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/clients/1/car/rest"
+      }
+    },
+    {
+      "name": "feign",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/clients/1/car/feign"
+      }
+    },
+    {
+      "name": "webclient",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/clients/1/car/webclient"
+      }
+    },
+    {
+      "name": "Actuator 8081",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/health"
+      }
+    },
+    {
+      "name": "Actuator 8082",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/actuator/health"
+      }
+    },
+    {
+      "name": "Métriques http.server.requests",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/metrics/http.server.requests"
+      }
+    },
+    {
+      "name": "Métriques process.cpu.usage",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/metrics/process.cpu.usage"
+      }
+    },
+    {
+      "name": "Métriques jvm.memory.used",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/metrics/jvm.memory.used"
+      }
+    }
+  ]
+}

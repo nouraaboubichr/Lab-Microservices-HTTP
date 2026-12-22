@@ -1,0 +1,14 @@
+eureka:
+  client:
+    enabled: false
+spring:
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        register: true
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+        query-passing: true

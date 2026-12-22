@@ -1,0 +1,19 @@
+﻿Discovery;Client HTTP;Utilisateurs;CPU Client (%);RAM Client (MB);CPU Voiture (%);RAM Voiture (MB)
+Eureka;RestTemplate;100;;;;
+Eureka;RestTemplate;200;;;;
+Eureka;RestTemplate;500;;;;
+Eureka;Feign;100;;;;
+Eureka;Feign;200;;;;
+Eureka;Feign;500;;;;
+Eureka;WebClient;100;;;;
+Eureka;WebClient;200;;;;
+Eureka;WebClient;500;;;;
+Consul;RestTemplate;100;;;;
+Consul;RestTemplate;200;;;;
+Consul;RestTemplate;500;;;;
+Consul;Feign;100;;;;
+Consul;Feign;200;;;;
+Consul;Feign;500;;;;
+Consul;WebClient;100;;;;
+Consul;WebClient;200;;;;
+Consul;WebClient;500;;;;

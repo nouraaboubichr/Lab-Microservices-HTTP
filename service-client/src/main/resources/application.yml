@@ -1,0 +1,23 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: SERVICE-CLIENT
+  profiles:
+    default: eureka
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+lab:
+  car-url: http://SERVICE-VOITURE
+  feign-url: ""
+spring.cloud.openfeign.client.config.default:
+  connectTimeout: 2000
+  readTimeout: 3000

@@ -1,0 +1,19 @@
+﻿Discovery;Client HTTP;Panne;Durée panne (s);Échecs (%);Reprise (s);Cache / observations
+Eureka;RestTemplate;Service Voiture;;;;
+Eureka;RestTemplate;Discovery;;;;
+Eureka;RestTemplate;Service Client;;;;
+Eureka;Feign;Service Voiture;;;;
+Eureka;Feign;Discovery;;;;
+Eureka;Feign;Service Client;;;;
+Eureka;WebClient;Service Voiture;;;;
+Eureka;WebClient;Discovery;;;;
+Eureka;WebClient;Service Client;;;;
+Consul;RestTemplate;Service Voiture;;;;
+Consul;RestTemplate;Discovery;;;;
+Consul;RestTemplate;Service Client;;;;
+Consul;Feign;Service Voiture;;;;
+Consul;Feign;Discovery;;;;
+Consul;Feign;Service Client;;;;
+Consul;WebClient;Service Voiture;;;;
+Consul;WebClient;Discovery;;;;
+Consul;WebClient;Service Client;;;;

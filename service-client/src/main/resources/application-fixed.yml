@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    discovery:
+      enabled: false
+    consul:
+      enabled: false
+eureka:
+  client:
+    enabled: false
+
+lab:
+  car-url: http://localhost:8082
+  feign-url: http://localhost:8082

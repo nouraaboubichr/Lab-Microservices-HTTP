@@ -1,0 +1,9 @@
+spring:
+  cloud:
+    discovery:
+      enabled: false
+    consul:
+      enabled: false
+eureka:
+  client:
+    enabled: false
